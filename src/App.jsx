@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import axios from 'axios';
+import { useTranslation } from 'react-i18next';
+import LanguageSwitcher from './components/LanguageSwitcher';
 
 // URL di base che punta al tuo server Python su Google Cloud Run
 const BASE_URL = 'https://backtest-server-final-453907803757.europe-west3.run.app/api';
@@ -1592,7 +1594,7 @@ const ExtremePerformanceHistogram = ({ summary, allAnnualReturns }) => {
 };
 
 // --- TickerSearch (kept) ---
-const TickerSearch = ({ onSelect }) => {
+const TickerSearch = ({ onSelect, t }) => {
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState([]);
   const [loadingLocal, setLoadingLocal] = useState(false);
@@ -1653,7 +1655,7 @@ const TickerSearch = ({ onSelect }) => {
         type="text"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Cerca Ticker (es. SPY, BND)"
+        placeholder={t ? t('assets.searchPlaceholder') : 'Search Ticker'}
         style={styles.input}
         onKeyDown={handleKeyDown}
         aria-autocomplete="list"
@@ -1722,6 +1724,7 @@ function buildAssetsPayloadFromPortfolioWeights(portfolioWeights, feeMap = {}) {
 
 // --- App (main) ---
 const App = () => {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [backtestResults, setBacktestResults] = useState(null);
@@ -1836,7 +1839,7 @@ const App = () => {
 
     const totalWeight = sanitizedAssets.reduce((sum, a) => sum + a.weight, 0);
     if (sanitizedAssets.length > 0 && (totalWeight < 0.999 || totalWeight > 1.001)) {
-      setError("La somma dei pesi deve essere vicina al 100% per un backtest statico (inserisci percentuali intere o frazioni corrette).");
+      setError(t('errors.weightsSum'));
       return;
     }
 
@@ -1862,7 +1865,7 @@ const App = () => {
   };
 
   const handleEfficientFrontier = async () => {
-    if (form.assets.length < 2) { setError("Devi avere almeno 2 asset per calcolare la Frontiera Efficiente."); return; }
+    if (form.assets.length < 2) { setError(t('frontier.requiresMinAssets')); return; }
     setShowFrontierInline(false); setFrontierData(null); setSimulatedBacktestResults(null);
     const static_weights_percent = form.assets.map(a => ({ ticker: a.ticker, weight: Number((a.weight * 100).toFixed(2)), entry_fee_percent: Number(a.entry_fee_percent || 0), annual_fee_percent: Number(a.annual_fee_percent || 0) }));
     const payload = {
@@ -1890,7 +1893,7 @@ const App = () => {
 
     const { assets, total } = buildAssetsPayloadFromPortfolioWeights(portfolioWeights, feeMap);
     if (!assets || assets.length === 0 || total <= 0) {
-      setError("Composizione non valida: assicurati che i pesi siano numerici (es. 65 o 0.65) e sommino a > 0.");
+      setError(t('errors.invalidComposition'));
       return;
     }
     const normalizedAssets = assets.map(a => ({ ticker: a.ticker, weight: a.weight / total, entry_fee_percent: a.entry_fee_percent || 0, annual_fee_percent: a.annual_fee_percent || 0 }));
@@ -1924,9 +1927,9 @@ const App = () => {
     return (
       <div className="panel" style={{ ...styles.panel, marginTop: 20, padding: 15, borderRadius: 8 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h3 style={{ color: '#66bb6a', fontSize: 16, margin: 0 }}>Assets nel Portafoglio ({Math.round(totalWeight * 100)}% Allocato)</h3>
+          <h3 style={{ color: '#66bb6a', fontSize: 16, margin: 0 }}>{t('assets.title', { percent: Math.round(totalWeight * 100) })}</h3>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            <button type="button" onClick={normalizeWeights} style={{ ...styles.buttonBase, backgroundColor: '#555', color: '#fff', padding: '8px 10px', fontSize: 13 }}>Normalizza pesi</button>
+            <button type="button" onClick={normalizeWeights} style={{ ...styles.buttonBase, backgroundColor: '#555', color: '#fff', padding: '8px 10px', fontSize: 13 }}>{t('assets.normalizeWeights')}</button>
             <div style={{ color: valid ? '#9fdbb7' : '#ffb300', fontWeight: 700 }}>{percent}%</div>
           </div>
         </div>
@@ -1934,18 +1937,18 @@ const App = () => {
           <div style={{ height: 10, background: '#111', borderRadius: 6, overflow: 'hidden' }} aria-hidden>
             <div style={{ width: `${Math.min(100, Math.round(totalWeight * 100))}%`, height: '100%', background: valid ? '#66bb6a' : '#ffb300', transition: 'width 0.2s ease' }} />
           </div>
-          <div style={{ fontSize: 12, color: '#999', marginTop: 6 }}>Barra di stato pesi ? la somma dovrebbe essere 100%. Puoi impostare commissioni per singolo asset. Se non presenti, verranno usati i valori globali di seguito.</div>
+          <div style={{ fontSize: 12, color: '#999', marginTop: 6 }}>{t('assets.statusBar')}</div>
         </div>
-        <TickerSearch onSelect={handleAssetSelect} />
+        <TickerSearch onSelect={handleAssetSelect} t={t} />
         <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: '0 6px', marginTop: 10, color: '#fff' }}>
           <thead>
             <tr>
-              <th style={{ ...styles.tableHeader, padding: 10, textAlign: 'left', borderRadius: '8px 0 0 0' }}>Ticker</th>
-              <th style={{ ...styles.tableHeader, padding: 10, textAlign: 'left' }}>Nome</th>
-              <th style={{ ...styles.tableHeader, padding: 10, width: '100px' }}>Peso (%)</th>
-              <th style={{ ...styles.tableHeader, padding: 10, width: '120px' }}>Entry Fee (%)</th>
-              <th style={{ ...styles.tableHeader, padding: 10, width: '120px' }}>Annual Fee (%)</th>
-              <th style={{ ...styles.tableHeader, padding: 10, width: '80px', borderRadius: '0 8px 0 0' }}>Rimuovi</th>
+              <th style={{ ...styles.tableHeader, padding: 10, textAlign: 'left', borderRadius: '8px 0 0 0' }}>{t('assets.ticker')}</th>
+              <th style={{ ...styles.tableHeader, padding: 10, textAlign: 'left' }}>{t('assets.name')}</th>
+              <th style={{ ...styles.tableHeader, padding: 10, width: '100px' }}>{t('assets.weight')}</th>
+              <th style={{ ...styles.tableHeader, padding: 10, width: '120px' }}>{t('assets.entryFee')}</th>
+              <th style={{ ...styles.tableHeader, padding: 10, width: '120px' }}>{t('assets.annualFee')}</th>
+              <th style={{ ...styles.tableHeader, padding: 10, width: '80px', borderRadius: '0 8px 0 0' }}>{t('assets.remove')}</th>
             </tr>
           </thead>
           <tbody>
@@ -2091,21 +2094,24 @@ const App = () => {
 
   return (
     <div style={styles.appContainer}>
-      <h1 style={styles.title}>Simulatore di Backtest Finanziario (v7.5)</h1>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', marginBottom: '12px' }}>
+        <h1 style={{ ...styles.title, marginBottom: 0, paddingBottom: 0, borderBottom: 'none', flex: 1 }}>{t('app.title')}</h1>
+        <LanguageSwitcher />
+      </div>
 
       <div ref={messageLiveRef} tabIndex={-1} aria-live="polite" style={{ width: '100%' }}>
-        {loading && <div style={{ color: '#ffb300', fontWeight: 700, textAlign: 'center', padding: 12, width: '100%' }}><Spinner size={16} /> Caricamento in corso... attendi</div>}
+        {loading && <div style={{ color: '#ffb300', fontWeight: 700, textAlign: 'center', padding: 12, width: '100%' }}><Spinner size={16} /> {t('loading.text')}</div>}
         {error && <div style={{ backgroundColor: '#ef5350', color: 'white', padding: 12, borderRadius: 8, margin: '8px 0', width: '100%' }}>{error}</div>}
       </div>
 
       <div className="panel" style={styles.panel}>
         <form onSubmit={handleBacktest} style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 18, marginBottom: 20 }}>
           <div>
-            <h3 style={{ color: '#fff' }}>Parametri Finanziari e Temporali</h3>
+            <h3 style={{ color: '#fff' }}>{t('form.financialParams')}</h3>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
               <div>
-                <label style={{ display: 'block', fontSize: 13 }}>Investimento Iniziale (EUR):</label>
+                <label style={{ display: 'block', fontSize: 13 }}>{t('form.initialInvestment')}</label>
                 <input
                   type="number"
                   value={form.initial_investment}
@@ -2116,7 +2122,7 @@ const App = () => {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: 13 }}>Contributo Annuo (EUR):</label>
+                <label style={{ display: 'block', fontSize: 13 }}>{t('form.annualContribution')}</label>
                 <input
                   type="number"
                   value={form.annual_contribution}
@@ -2126,20 +2132,20 @@ const App = () => {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: 13 }}>Frequenza Contribuzione:</label>
+                <label style={{ display: 'block', fontSize: 13 }}>{t('form.contributionFrequency')}</label>
                 <select
                   value={form.contribution_frequency}
                   onChange={(e) => setForm({ ...form, contribution_frequency: e.target.value })}
                   style={styles.compactInput}
                 >
-                  <option value="none">Nessuno</option>
-                  <option value="monthly">Mensile</option>
-                  <option value="quarterly">Trimestrale</option>
+                  <option value="none">{t('form.frequencies.none')}</option>
+                  <option value="monthly">{t('form.frequencies.monthly')}</option>
+                  <option value="quarterly">{t('form.frequencies.quarterly')}</option>
                 </select>
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: 13 }}>Data Inizio:</label>
+                <label style={{ display: 'block', fontSize: 13 }}>{t('form.startDate')}</label>
                 <input
                   type="date"
                   value={form.start_date}
@@ -2150,7 +2156,7 @@ const App = () => {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: 13 }}>Data Fine:</label>
+                <label style={{ display: 'block', fontSize: 13 }}>{t('form.endDate')}</label>
                 <input
                   type="date"
                   value={form.end_date}
@@ -2163,10 +2169,10 @@ const App = () => {
               <div style={{ display: 'none' }} />
             </div>
 
-            <h4 style={{ color: '#999', borderTop: '1px solid #333', paddingTop: 10, marginTop: 12 }}>Commissioni Globali (default - possono essere sovrascritte per singolo asset)</h4>
+            <h4 style={{ color: '#999', borderTop: '1px solid #333', paddingTop: 10, marginTop: 12 }}>{t('form.globalFees')}</h4>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
               <div>
-                <label style={{ display: 'block', fontSize: 13 }}>Commissione Annuale Predefinita (%):</label>
+                <label style={{ display: 'block', fontSize: 13 }}>{t('form.annualFeeDefault')}</label>
                 <input
                   type="number"
                   step="0.01"
@@ -2176,7 +2182,7 @@ const App = () => {
                 />
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: 13 }}>Commissione di Ingresso Predefinita (%):</label>
+                <label style={{ display: 'block', fontSize: 13 }}>{t('form.entryFeeDefault')}</label>
                 <input
                   type="number"
                   step="0.01"
@@ -2189,9 +2195,9 @@ const App = () => {
           </div>
 
           <div>
-            <h3 style={{ color: '#fff' }}>Selezione Assets e Pesi</h3>
-            <label style={{ display: 'block' }}>Obiettivo Analisi:
-              <select value={form.optimization_target} disabled={true} style={styles.input}><option value="">1. Pesi Statici Utente</option></select>
+            <h3 style={{ color: '#fff' }}>{t('form.assetSelection')}</h3>
+            <label style={{ display: 'block' }}>{t('form.analysisObjective')}
+              <select value={form.optimization_target} disabled={true} style={styles.input}><option value="">{t('form.staticWeights')}</option></select>
             </label>
 
             {renderAssetInputs()}
@@ -2199,9 +2205,9 @@ const App = () => {
 
           <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div>
-              <button type="submit" disabled={loading} style={{ ...styles.buttonBase, backgroundColor: '#1e88e5', color: '#fff', fontSize: 16, padding: '12px 18px' }}>Passo 1: Esegui Backtest Statico</button>
+              <button type="submit" disabled={loading} style={{ ...styles.buttonBase, backgroundColor: '#1e88e5', color: '#fff', fontSize: 16, padding: '12px 18px' }}>{t('form.step1')}</button>
             </div>
-            <div style={{ color: '#999', fontSize: 14 }}>Suggerimento: assicurati che i pesi sommino al 100% e che le commissioni siano impostate per ogni asset se necessario.</div>
+            <div style={{ color: '#999', fontSize: 14 }}>{t('form.suggestion')}</div>
           </div>
         </form>
 
@@ -2212,16 +2218,16 @@ const App = () => {
           </div>
         )}
 
-        {backtestResults && renderSummaryContent(backtestResults, 'Risultati Backtest Statico Utente')}
+        {backtestResults && renderSummaryContent(backtestResults, t('results.staticBacktest'))}
 
         <div className="panel" style={{ ...styles.panel, marginTop: 24 }}>
-          <h3 style={{ color: '#fff', marginBottom: 12 }}>Calcolo Frontiera Efficiente</h3>
-          <p style={{ color: '#999' }}>Clicca per calcolare la frontiera efficiente e visualizzarla sotto come continuazione dei risultati (inline). Le commissioni per singolo asset vengono incluse se presenti.</p>
+          <h3 style={{ color: '#fff', marginBottom: 12 }}>{t('frontier.title')}</h3>
+          <p style={{ color: '#999' }}>{t('frontier.calculatePrompt')}</p>
           <div style={{ display: 'flex', gap: 12, marginTop: 12, alignItems: 'center' }}>
             <button type="button" disabled={loading || !canCalculateFrontier} onClick={handleEfficientFrontier} style={{ ...styles.buttonBase, backgroundColor: '#66bb6a', color: '#0b0b0b', flex: 0.25, fontSize: 15 }}>
-              Calcola Frontiera Efficiente (Inline)
+              {t('frontier.calculate')}
             </button>
-            <div style={{ color: '#999', alignSelf: 'center' }}>{canCalculateFrontier ? 'Pronto a calcolare' : 'Esegui prima il backtest per abilitare'}</div>
+            <div style={{ color: '#999', alignSelf: 'center' }}>{canCalculateFrontier ? t('frontier.readyToCalculate') : t('frontier.requiresBacktest')}</div>
           </div>
         </div>
 

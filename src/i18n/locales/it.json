@@ -1,0 +1,125 @@
+{
+  "app": {
+    "title": "Simulatore di Backtest Finanziario (v7.5)"
+  },
+  "loading": {
+    "text": "Caricamento in corso... attendi"
+  },
+  "form": {
+    "financialParams": "Parametri Finanziari e Temporali",
+    "initialInvestment": "Investimento Iniziale (EUR):",
+    "annualContribution": "Contributo Annuo (EUR):",
+    "contributionFrequency": "Frequenza Contribuzione:",
+    "startDate": "Data Inizio:",
+    "endDate": "Data Fine:",
+    "frequencies": {
+      "none": "Nessuno",
+      "monthly": "Mensile",
+      "quarterly": "Trimestrale"
+    },
+    "globalFees": "Commissioni Globali (default - possono essere sovrascritte per singolo asset)",
+    "annualFeeDefault": "Commissione Annuale Predefinita (%):",
+    "entryFeeDefault": "Commissione di Ingresso Predefinita (%):",
+    "assetSelection": "Selezione Assets e Pesi",
+    "analysisObjective": "Obiettivo Analisi:",
+    "staticWeights": "1. Pesi Statici Utente",
+    "step1": "Passo 1: Esegui Backtest Statico",
+    "suggestion": "Suggerimento: assicurati che i pesi sommino al 100% e che le commissioni siano impostate per ogni asset se necessario."
+  },
+  "assets": {
+    "title": "Assets nel Portafoglio ({{percent}}% Allocato)",
+    "normalizeWeights": "Normalizza pesi",
+    "statusBar": "Barra di stato pesi – la somma dovrebbe essere 100%. Puoi impostare commissioni per singolo asset. Se non presenti, verranno usati i valori globali di seguito.",
+    "ticker": "Ticker",
+    "name": "Nome",
+    "weight": "Peso (%)",
+    "entryFee": "Entry Fee (%)",
+    "annualFee": "Annual Fee (%)",
+    "remove": "Rimuovi",
+    "searchPlaceholder": "Cerca Ticker (es. SPY, BND)"
+  },
+  "chart": {
+    "historicalTrend": "Andamento Storico Portafoglio",
+    "historicalTrendTitle": "Andamento Storico: {{title}}",
+    "portfolioValue": "Valore Portafoglio",
+    "totalInvested": "Totale Investito",
+    "downloadPng": "Scarica PNG",
+    "exportCsv": "Esporta CSV",
+    "showTotalInvested": "Mostra Totale Investito",
+    "value": "Valore",
+    "invested": "Investito",
+    "hoverInfo": "Muovi il cursore sul grafico per evidenziare i punti, clicca per selezionarli."
+  },
+  "metrics": {
+    "annualReturn": "Rendimento Annuo (CAGR)",
+    "totalReturn": "Rendimento Totale",
+    "annualVolatility": "Volatilità Annua",
+    "sharpeRatio": "Sharpe Ratio",
+    "finalValue": "Valore Finale"
+  },
+  "drawdown": {
+    "title": "Rischio Massimo (Max Drawdown)",
+    "maxDrawdown": "Max Drawdown",
+    "recoveryDuration": "Durata Recupero",
+    "peak": "Picco: {{date}}",
+    "recoveryEnd": "Fine recupero: {{date}}",
+    "notRecovered": "(Non ancora recuperato)",
+    "days": "{{count}} giorni",
+    "insufficientData": "Dati insufficienti per calcolare la serie storica.",
+    "noSignificantDrawdown": "Nessun drawdown significativo registrato nel periodo di backtest.",
+    "tooShort": "L'evento di drawdown è troppo corto per essere visualizzato correttamente.",
+    "label": "Drawdown"
+  },
+  "frontier": {
+    "title": "Frontiera Efficiente – Scatter interattivo",
+    "calculate": "Calcola Frontiera Efficiente (Inline)",
+    "calculatePrompt": "Clicca per calcolare la frontiera efficiente e visualizzarla sotto come continuazione dei risultati (inline). Le commissioni per singolo asset vengono incluse se presenti.",
+    "readyToCalculate": "Pronto a calcolare",
+    "requiresBacktest": "Esegui prima il backtest per abilitare",
+    "inBetween": "in-between",
+    "maxSharpe": "Max Sharpe",
+    "minVol": "Min Vol",
+    "maxReturn": "Max Return",
+    "userStatic": "Totale Investito",
+    "volatility": "Volatilità (%)",
+    "return": "Rendimento (%)",
+    "composition": "Composizione",
+    "noComposition": "Composizione non disponibile",
+    "selectedPortfolio": "Portafoglio Selezionato",
+    "simulateBacktest": "Simula Backtest",
+    "simulateNotAvailable": "Simula non disponibile",
+    "maxSharpeTitle": "Massimo Sharpe",
+    "maxReturnTitle": "Massimo Rendimento",
+    "minVolatilityTitle": "Minima Volatilità",
+    "yourStatic": "Il tuo Statico",
+    "simulation": "Simulazione",
+    "staticUser": "Statico Utente",
+    "staticResults": "Risultati Backtest Statico Utente",
+    "staticMissing": "Risultati Statico Mancanti",
+    "staticMissingDesc": "Non sono presenti risultati del backtest statico. Esegui prima \"Passo 1: Esegui Backtest Statico\" per visualizzare il confronto lato destro.",
+    "requiresMinAssets": "Devi avere almeno 2 asset per calcolare la Frontiera Efficiente."
+  },
+  "histogram": {
+    "title": "Performance Estreme Annuali (Top 3 & Bottom 3)",
+    "top3": "Top 3 Rendimenti Migliori (Crescente)",
+    "bottom3": "Top 3 Rendimenti Peggiori (Decrescente)",
+    "top3Labels": "Terzo Migliore | Secondo Migliore | Primo Migliore",
+    "bottom3Labels": "Peggiore | Secondo Peggiore | Terzo Peggiore",
+    "scaleNote": "*L'altezza delle barre è scalata in base al rendimento annuale assoluto più alto registrato.",
+    "noAnnualData": "Nessun dato annuale disponibile per l'istogramma."
+  },
+  "results": {
+    "staticBacktest": "Risultati Backtest Statico Utente"
+  },
+  "errors": {
+    "weightsSum": "La somma dei pesi deve essere vicina al 100% per un backtest statico (inserisci percentuali intere o frazioni corrette).",
+    "invalidComposition": "Composizione non valida: assicurati che i pesi siano numerici (es. 65 o 0.65) e sommino a > 0.",
+    "network": "Errore di rete: {{message}}",
+    "http": "Errore HTTP: {{status}}"
+  },
+  "language": {
+    "switchTo": "Cambia lingua",
+    "italian": "Italiano",
+    "english": "English"
+  }
+}
