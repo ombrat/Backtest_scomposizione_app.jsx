@@ -1839,7 +1839,7 @@ const App = () => {
 
     const totalWeight = sanitizedAssets.reduce((sum, a) => sum + a.weight, 0);
     if (sanitizedAssets.length > 0 && (totalWeight < 0.999 || totalWeight > 1.001)) {
-      setError("La somma dei pesi deve essere vicina al 100% per un backtest statico (inserisci percentuali intere o frazioni corrette).");
+      setError(t('errors.weightsSum'));
       return;
     }
 
@@ -1865,7 +1865,7 @@ const App = () => {
   };
 
   const handleEfficientFrontier = async () => {
-    if (form.assets.length < 2) { setError("Devi avere almeno 2 asset per calcolare la Frontiera Efficiente."); return; }
+    if (form.assets.length < 2) { setError(t('frontier.requiresMinAssets')); return; }
     setShowFrontierInline(false); setFrontierData(null); setSimulatedBacktestResults(null);
     const static_weights_percent = form.assets.map(a => ({ ticker: a.ticker, weight: Number((a.weight * 100).toFixed(2)), entry_fee_percent: Number(a.entry_fee_percent || 0), annual_fee_percent: Number(a.annual_fee_percent || 0) }));
     const payload = {
@@ -1893,7 +1893,7 @@ const App = () => {
 
     const { assets, total } = buildAssetsPayloadFromPortfolioWeights(portfolioWeights, feeMap);
     if (!assets || assets.length === 0 || total <= 0) {
-      setError("Composizione non valida: assicurati che i pesi siano numerici (es. 65 o 0.65) e sommino a > 0.");
+      setError(t('errors.invalidComposition'));
       return;
     }
     const normalizedAssets = assets.map(a => ({ ticker: a.ticker, weight: a.weight / total, entry_fee_percent: a.entry_fee_percent || 0, annual_fee_percent: a.annual_fee_percent || 0 }));
