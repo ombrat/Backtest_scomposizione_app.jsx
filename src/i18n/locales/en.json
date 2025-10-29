@@ -1,0 +1,125 @@
+{
+  "app": {
+    "title": "Financial Backtest Simulator (v7.5)"
+  },
+  "loading": {
+    "text": "Loading in progress... please wait"
+  },
+  "form": {
+    "financialParams": "Financial and Temporal Parameters",
+    "initialInvestment": "Initial Investment (EUR):",
+    "annualContribution": "Annual Contribution (EUR):",
+    "contributionFrequency": "Contribution Frequency:",
+    "startDate": "Start Date:",
+    "endDate": "End Date:",
+    "frequencies": {
+      "none": "None",
+      "monthly": "Monthly",
+      "quarterly": "Quarterly"
+    },
+    "globalFees": "Global Fees (default - can be overridden per asset)",
+    "annualFeeDefault": "Default Annual Fee (%):",
+    "entryFeeDefault": "Default Entry Fee (%):",
+    "assetSelection": "Asset Selection and Weights",
+    "analysisObjective": "Analysis Objective:",
+    "staticWeights": "1. User Static Weights",
+    "step1": "Step 1: Run Static Backtest",
+    "suggestion": "Tip: make sure weights sum to 100% and fees are set for each asset if needed."
+  },
+  "assets": {
+    "title": "Portfolio Assets ({{percent}}% Allocated)",
+    "normalizeWeights": "Normalize weights",
+    "statusBar": "Weight status bar – sum should be 100%. You can set fees per asset. If not present, global values below will be used.",
+    "ticker": "Ticker",
+    "name": "Name",
+    "weight": "Weight (%)",
+    "entryFee": "Entry Fee (%)",
+    "annualFee": "Annual Fee (%)",
+    "remove": "Remove",
+    "searchPlaceholder": "Search Ticker (e.g. SPY, BND)"
+  },
+  "chart": {
+    "historicalTrend": "Portfolio Historical Trend",
+    "historicalTrendTitle": "Historical Trend: {{title}}",
+    "portfolioValue": "Portfolio Value",
+    "totalInvested": "Total Invested",
+    "downloadPng": "Download PNG",
+    "exportCsv": "Export CSV",
+    "showTotalInvested": "Show Total Invested",
+    "value": "Value",
+    "invested": "Invested",
+    "hoverInfo": "Move cursor over the chart to highlight points, click to select them."
+  },
+  "metrics": {
+    "annualReturn": "Annual Return (CAGR)",
+    "totalReturn": "Total Return",
+    "annualVolatility": "Annual Volatility",
+    "sharpeRatio": "Sharpe Ratio",
+    "finalValue": "Final Value"
+  },
+  "drawdown": {
+    "title": "Maximum Risk (Max Drawdown)",
+    "maxDrawdown": "Max Drawdown",
+    "recoveryDuration": "Recovery Duration",
+    "peak": "Peak: {{date}}",
+    "recoveryEnd": "Recovery end: {{date}}",
+    "notRecovered": "(Not yet recovered)",
+    "days": "{{count}} days",
+    "insufficientData": "Insufficient data to calculate the time series.",
+    "noSignificantDrawdown": "No significant drawdown recorded in the backtest period.",
+    "tooShort": "The drawdown event is too short to be displayed correctly.",
+    "label": "Drawdown"
+  },
+  "frontier": {
+    "title": "Efficient Frontier – Interactive Scatter",
+    "calculate": "Calculate Efficient Frontier (Inline)",
+    "calculatePrompt": "Click to calculate the efficient frontier and display it below as a continuation of the results (inline). Per-asset fees are included if present.",
+    "readyToCalculate": "Ready to calculate",
+    "requiresBacktest": "Run backtest first to enable",
+    "inBetween": "in-between",
+    "maxSharpe": "Max Sharpe",
+    "minVol": "Min Vol",
+    "maxReturn": "Max Return",
+    "userStatic": "Total Invested",
+    "volatility": "Volatility (%)",
+    "return": "Return (%)",
+    "composition": "Composition",
+    "noComposition": "Composition not available",
+    "selectedPortfolio": "Selected Portfolio",
+    "simulateBacktest": "Simulate Backtest",
+    "simulateNotAvailable": "Simulate not available",
+    "maxSharpeTitle": "Maximum Sharpe",
+    "maxReturnTitle": "Maximum Return",
+    "minVolatilityTitle": "Minimum Volatility",
+    "yourStatic": "Your Static",
+    "simulation": "Simulation",
+    "staticUser": "Static User",
+    "staticResults": "Static User Backtest Results",
+    "staticMissing": "Static Results Missing",
+    "staticMissingDesc": "Static backtest results are not present. First run \"Step 1: Run Static Backtest\" to view the right-side comparison.",
+    "requiresMinAssets": "You must have at least 2 assets to calculate the Efficient Frontier."
+  },
+  "histogram": {
+    "title": "Extreme Annual Performance (Top 3 & Bottom 3)",
+    "top3": "Top 3 Best Returns (Ascending)",
+    "bottom3": "Top 3 Worst Returns (Descending)",
+    "top3Labels": "Third Best | Second Best | First Best",
+    "bottom3Labels": "Worst | Second Worst | Third Worst",
+    "scaleNote": "*Bar height is scaled based on the highest absolute annual return recorded.",
+    "noAnnualData": "No annual data available for the histogram."
+  },
+  "results": {
+    "staticBacktest": "Static User Backtest Results"
+  },
+  "errors": {
+    "weightsSum": "The sum of weights must be close to 100% for a static backtest (enter whole percentages or correct fractions).",
+    "invalidComposition": "Invalid composition: make sure weights are numeric (e.g. 65 or 0.65) and sum to > 0.",
+    "network": "Network error: {{message}}",
+    "http": "HTTP error: {{status}}"
+  },
+  "language": {
+    "switchTo": "Switch language",
+    "italian": "Italiano",
+    "english": "English"
+  }
+}
